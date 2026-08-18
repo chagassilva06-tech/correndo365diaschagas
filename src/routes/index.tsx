@@ -123,6 +123,9 @@ function Index() {
   const currentMonthName = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date());
   const capitalizedCurrentMonth = currentMonthName.charAt(0).toUpperCase() + currentMonthName.slice(1);
 
+  const displayDate = today.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
+
   // Listen for sync completion to update the UI
   useEffect(() => {
     const handleSync = (event: any) => {

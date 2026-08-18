@@ -610,7 +610,7 @@ function Index() {
                   <div key={weekIndex} className="flex flex-col gap-1.5">
                     {Array.from({ length: 7 }).map((_, dayIndex) => {
                       const dayOfYear = weekIndex * 7 + dayIndex;
-                      const isActive = dayOfYear < 216;
+                      const isActive = dayOfYear < daysPassed;
                       const intensity = isActive ? (Math.random() > 0.7 ? 4 : Math.random() > 0.4 ? 3 : (Math.random() > 0.5 ? 2 : 1)) : 0;
                       
                       // Mock data for tooltip

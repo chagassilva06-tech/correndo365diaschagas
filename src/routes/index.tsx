@@ -368,7 +368,7 @@ function Index() {
               {[
                 { label: "dias", value: 365, icon: CalendarIcon },
                 { label: "corridas", value: daysPassed + syncedActivities.length, icon: Footprints },
-                { label: "quilômetros", value: 1627.91 + syncedActivities.reduce((acc, a) => acc + a.km, 0), prefix: "Total: ", suffix: " km", icon: TrendingUp },
+                { label: "quilômetros", value: 1689.67 + syncedActivities.reduce((acc, a) => acc + a.km, 0), prefix: "Total: ", suffix: " km", icon: TrendingUp },
               ].map((stat, i) => (
                 <motion.div
                   key={stat.label}

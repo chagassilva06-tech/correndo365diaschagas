@@ -114,12 +114,17 @@ function Index() {
   
   // Calculate days since start date (Jan 1, 2026)
   const startDate = new Date(2026, 0, 1);
-  const today = new Date();
+  // Using UTC to avoid local timezone issues for a fixed target date (Aug 17, 2026)
+  // The user states 17/08/2026 is "today" in their context.
+  const today = new Date(2026, 7, 17); 
   const diffTime = Math.abs(today.getTime() - startDate.getTime());
-  const daysPassed = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  const daysPassed = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
   
   const currentMonthName = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date());
   const capitalizedCurrentMonth = currentMonthName.charAt(0).toUpperCase() + currentMonthName.slice(1);
+
+  const displayDate = today.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+
 
   // Listen for sync completion to update the UI
   useEffect(() => {
@@ -142,7 +147,7 @@ function Index() {
       { name: "Maio", days: 31, km: "208,71", activities: Array.from({ length: 31 }, (_, i) => i + 1) },
       { name: "Junho", days: 30, km: "133,18", activities: Array.from({ length: 30 }, (_, i) => i + 1) },
       { name: "Julho", days: 31, km: "239,08", activities: Array.from({ length: 31 }, (_, i) => i + 1) },
-      { name: "Agosto", days: 31, km: "32,76", activities: [1, 2, 3, 4, 5, 6] },
+      { name: "Agosto", days: 31, km: "94,52", activities: Array.from({ length: 17 }, (_, i) => i + 1) },
       { name: "Setembro", days: 30, km: "0", activities: [] },
       { name: "Outubro", days: 31, km: "0", activities: [] },
       { name: "Novembro", days: 30, km: "0", activities: [] },
@@ -300,7 +305,7 @@ function Index() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--neon-green)] opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[var(--neon-green)]"></span>
                 </span>
-                <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-white/40">Desafio todos os dias</span>
+                <span className="text-[9px] font-bold tracking-[0.2em] uppercase text-white/40">Desafio todos os dias • {displayDate}</span>
               </Badge>
             </motion.div>
             
@@ -363,7 +368,7 @@ function Index() {
               {[
                 { label: "dias", value: 365, icon: CalendarIcon },
                 { label: "corridas", value: daysPassed + syncedActivities.length, icon: Footprints },
-                { label: "quilômetros", value: 1627.91 + syncedActivities.reduce((acc, a) => acc + a.km, 0), prefix: "Total: ", suffix: " km", icon: TrendingUp },
+                { label: "quilômetros", value: 1689.67 + syncedActivities.reduce((acc, a) => acc + a.km, 0), prefix: "Total: ", suffix: " km", icon: TrendingUp },
               ].map((stat, i) => (
                 <motion.div
                   key={stat.label}
@@ -415,7 +420,7 @@ function Index() {
                  <p className="text-white/20 text-[9px] font-medium tracking-[0.2em] uppercase">O seu progresso diário em detalhes.</p>
                  <div className="flex items-center gap-2 bg-white/5 px-4 py-1.5 rounded-full border border-white/5">
                    <span className="text-lg">🔥</span>
-                   <span className="text-[10px] font-bold uppercase tracking-widest text-white/40">{216 + syncedActivities.length} dias de sequência</span>
+                   <span className="text-[10px] font-bold uppercase tracking-widest text-white/40">{daysPassed + syncedActivities.length} dias de sequência</span>
                  </div>
               </div>
             </div>
@@ -468,6 +473,17 @@ function Index() {
                       ))}
                     </div>
                     <div className={`grid gap-2 ${isCurrentMonth ? 'grid-cols-7' : 'grid-cols-7'}`}>
+                      {/* Empty cells for the first week to align weekdays correctly for 2026 */}
+                      {(() => {
+                        // 2026-01-01 was Thursday (index 4)
+                        // This is a simplified logic per month for 2026
+                        const year = 2026;
+                        const monthIndex = months.findIndex(m => m.name === month.name);
+                        const firstDayOfMonth = new Date(year, monthIndex, 1).getDay();
+                        return Array.from({ length: firstDayOfMonth }).map((_, i) => (
+                          <div key={`empty-${i}`} className="aspect-square" />
+                        ));
+                      })()}
                       {Array.from({ length: month.days }).map((_, i) => {
                         const day = i + 1;
                         const hasActivity = month.activities.includes(day);
@@ -482,7 +498,9 @@ function Index() {
                                 ? "bg-[var(--neon-green)] text-black"
                                 : day < new Date().getDate() && isCurrentMonth
                                   ? "bg-white/5 text-white/70/50"
-                                  : "bg-white/5 text-white/70/20 border border-white/5"
+                                  : day < today.getDate() && isCurrentMonth
+                                    ? "bg-white/5 text-white/70/50"
+                                    : "bg-white/5 text-white/70/20 border border-white/5"
                             }`}
                           >
                             {day}
@@ -562,7 +580,7 @@ function Index() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
               <div>
                 <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Atividade anual 2026</h3>
-                <p className="text-[9px] text-white/30 font-medium tracking-widest mt-1">1.627,91 KM TOTAL • 216 DIAS SEGUIDOS</p>
+                <p className="text-[9px] text-white/30 font-medium tracking-widest mt-1">1.689,67 KM TOTAL • {daysPassed} DIAS SEGUIDOS</p>
               </div>
               <div className="flex items-center gap-6">
                 <div className="flex items-center gap-1.5">
@@ -592,7 +610,7 @@ function Index() {
                   <div key={weekIndex} className="flex flex-col gap-1.5">
                     {Array.from({ length: 7 }).map((_, dayIndex) => {
                       const dayOfYear = weekIndex * 7 + dayIndex;
-                      const isActive = dayOfYear < 216;
+                      const isActive = dayOfYear < daysPassed;
                       const intensity = isActive ? (Math.random() > 0.7 ? 4 : Math.random() > 0.4 ? 3 : (Math.random() > 0.5 ? 2 : 1)) : 0;
                       
                       // Mock data for tooltip

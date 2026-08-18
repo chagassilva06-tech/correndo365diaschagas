@@ -580,7 +580,7 @@ function Index() {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
               <div>
                 <h3 className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Atividade anual 2026</h3>
-                <p className="text-[9px] text-white/30 font-medium tracking-widest mt-1">1.627,91 KM TOTAL • 216 DIAS SEGUIDOS</p>
+                <p className="text-[9px] text-white/30 font-medium tracking-widest mt-1">1.689,67 KM TOTAL • {daysPassed} DIAS SEGUIDOS</p>
               </div>
               <div className="flex items-center gap-6">
                 <div className="flex items-center gap-1.5">

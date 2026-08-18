@@ -120,7 +120,7 @@ function Index() {
   const diffTime = Math.abs(today.getTime() - startDate.getTime());
   const daysPassed = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
   
-  const currentMonthName = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date());
+  const currentMonthName = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(today);
   const capitalizedCurrentMonth = currentMonthName.charAt(0).toUpperCase() + currentMonthName.slice(1);
 
   const displayDate = today.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });

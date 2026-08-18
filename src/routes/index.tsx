@@ -498,7 +498,9 @@ function Index() {
                                 ? "bg-[var(--neon-green)] text-black"
                                 : day < new Date().getDate() && isCurrentMonth
                                   ? "bg-white/5 text-white/70/50"
-                                  : "bg-white/5 text-white/70/20 border border-white/5"
+                                  : day < today.getDate() && isCurrentMonth
+                                    ? "bg-white/5 text-white/70/50"
+                                    : "bg-white/5 text-white/70/20 border border-white/5"
                             }`}
                           >
                             {day}

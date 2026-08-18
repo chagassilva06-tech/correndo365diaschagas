@@ -470,6 +470,17 @@ function Index() {
                       ))}
                     </div>
                     <div className={`grid gap-2 ${isCurrentMonth ? 'grid-cols-7' : 'grid-cols-7'}`}>
+                      {/* Empty cells for the first week to align weekdays correctly for 2026 */}
+                      {(() => {
+                        // 2026-01-01 was Thursday (index 4)
+                        // This is a simplified logic per month for 2026
+                        const year = 2026;
+                        const monthIndex = months.findIndex(m => m.name === month.name);
+                        const firstDayOfMonth = new Date(year, monthIndex, 1).getDay();
+                        return Array.from({ length: firstDayOfMonth }).map((_, i) => (
+                          <div key={`empty-${i}`} className="aspect-square" />
+                        ));
+                      })()}
                       {Array.from({ length: month.days }).map((_, i) => {
                         const day = i + 1;
                         const hasActivity = month.activities.includes(day);

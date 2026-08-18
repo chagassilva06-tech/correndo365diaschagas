@@ -454,6 +454,13 @@ function Index() {
                   </div>
                   
                   <div className="p-10">
+                    <div className="grid grid-cols-7 gap-2 mb-2">
+                      {["D", "S", "T", "Q", "Q", "S", "S"].map((day) => (
+                        <div key={day} className="text-[8px] font-bold text-white/20 text-center uppercase tracking-widest">
+                          {day}
+                        </div>
+                      ))}
+                    </div>
                     <div className={`grid gap-2 ${isCurrentMonth ? 'grid-cols-7' : 'grid-cols-7'}`}>
                       {Array.from({ length: month.days }).map((_, i) => {
                         const day = i + 1;

@@ -247,7 +247,13 @@ function Index() {
             ))}
           </nav>
           
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-6">
+            <div className="flex flex-col items-end gap-0.5 mr-2">
+              <span className="text-[7px] font-bold uppercase tracking-[0.2em] text-white/30 leading-none">Dias</span>
+              <span className="text-lg font-black italic tracking-tighter leading-none text-[var(--neon-green)]">
+                {daysPassed + syncedActivities.length}
+              </span>
+            </div>
             <Button 
               onClick={handleConnectStrava}
               variant="outline"

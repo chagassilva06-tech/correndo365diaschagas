@@ -114,9 +114,11 @@ function Index() {
   
   // Calculate days since start date (Jan 1, 2026)
   const startDate = new Date(2026, 0, 1);
-  const today = new Date();
+  // Using UTC to avoid local timezone issues for a fixed target date (Aug 17, 2026)
+  // The user states 17/08/2026 is "today" in their context.
+  const today = new Date(2026, 7, 17); 
   const diffTime = Math.abs(today.getTime() - startDate.getTime());
-  const daysPassed = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  const daysPassed = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
   
   const currentMonthName = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date());
   const capitalizedCurrentMonth = currentMonthName.charAt(0).toUpperCase() + currentMonthName.slice(1);

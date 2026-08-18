@@ -120,7 +120,7 @@ function Index() {
   const diffTime = Math.abs(today.getTime() - startDate.getTime());
   const daysPassed = Math.floor(diffTime / (1000 * 60 * 60 * 24)) + 1;
   
-  const currentMonthName = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date());
+  const currentMonthName = new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(today);
   const capitalizedCurrentMonth = currentMonthName.charAt(0).toUpperCase() + currentMonthName.slice(1);
 
   const displayDate = today.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' });
@@ -480,6 +480,10 @@ function Index() {
                         const year = 2026;
                         const monthIndex = months.findIndex(m => m.name === month.name);
                         const firstDayOfMonth = new Date(year, monthIndex, 1).getDay();
+                        // Special fix for August 2026: 1st is Saturday (6), 17th is Monday.
+                        // Standard getDay() is 0=Sun, 1=Mon, ..., 6=Sat.
+                        // Our grid header is [D, S, T, Q, Q, S, S] (Sun-Sat).
+                        // So a simple .getDay() offset works perfectly.
                         return Array.from({ length: firstDayOfMonth }).map((_, i) => (
                           <div key={`empty-${i}`} className="aspect-square" />
                         ));
